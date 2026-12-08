@@ -1,36 +1,57 @@
 # qforge-lab-bh4-catalog
 
-Exact, dependency-light verification of **complex Hadamard matrices with entries in {1, i, -1, -i}** (Butson type BH(n,4)),
-for every order n = 2m with m odd and m <= 51 (26 orders: 2, 6, 10, ..., 102).
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-* 1 base case (n = 2)
-* 16 Paley-type matrices, BH(q+1,4) for odd prime powers q = 5, 9, ..., 101, **rebuilt here from scratch** (conference matrix over GF(q); `C + iI` for q = 1 mod 4)
-* 9 non-Paley witnesses (orders 22, 34, 46, 58, 66, 70, 78, 86, 94) given as four +-1 sequences (A,B,C,D), expanded with a 2-symmetric Kharaghani-Seberry style block layout
+Exact verification of complex Hadamard matrices with entries in {1, i, -1, -i} (Butson type BH(n,4)) for every order n=2m with m odd and m<=51 (26 orders from 2 through 102).
 
-Every matrix is checked with **exact integer arithmetic** (all entries unit, `H H* = n I` computed on the real/imaginary integer parts). No floating point, no bare `assert`.
+Classical exact integer linear algebra only; no quantum hardware used.
 
-```
-pip install numpy
-python3 verify_catalog.py        # exit 0 iff all 26 orders verify
+## Key results
+
+| Item | Value | Framing | Source |
+|---|---|---|---|
+| Orders covered | 26 (n=2,6,...,102) | exact verification | `verify_catalog.py` |
+| Paley-type | 16 matrices | rebuilt in-repo | `bhcheck.py` |
+| Non-Paley witnesses | 9 orders (22..94) | verified exact | `data/nonpaley_witnesses.json` |
+
+## How to verify
+
+```bash
+python3 verify_catalog.py
 python3 -m unittest discover -s tests
 ```
 
-`tests/` includes planted-error checks (an entry corrupted, a non-unit entry, single sign flips in a witness sequence, a non-+-1 sequence): the checker rejects them.
-(For orders 70 and 78 one single flip of A is an equivalent matrix and is accepted -- the test allows at most 2 accepted flips; this is not a checker hole.)
+## Layout
 
-## Status and credit -- please read
+- `bhcheck.py`, `verify_catalog.py`, `data/nonpaley_witnesses.json`, `tests/`
 
-* **This is a verification/reproduction repo, not a new-record claim.**
-* A complex Hadamard matrix of order 94 was first published by F. Szollosi, *A complex Hadamard matrix of order 94*, arXiv:2603.09572 (March 2026). The BH(94,4) witness here uses *different* sequences than the paper's Example 1 (we compared up to shift / reversal / negation; decimation equivalence not checked), so it looks like an independent rediscovery of the same result -- but it is **not** a first.
-* Order 70 goes back to Dokovic (good matrices for p = 35, 1993). The KSS 2-symmetric layout is due to Kharaghani-Seberry, modified by Szollosi.
-* The next order not covered by the known constructions in this family is 118 (p = 59); it is **not** covered here.
-* The witnesses were found by an automated research lane (Williamson / KSS meet-in-the-middle search) and independently re-verified by the checker in this repo.
-* No quantum, cryptographic or Clay-problem claim of any kind.
+## Scope and limits
 
-## Files
-* `bhcheck.py` -- exact checker, KSS block builder, Paley (GF(p^e)) builder
-* `verify_catalog.py` -- verifies all 26 orders
-* `data/nonpaley_witnesses.json` -- the 9 non-Paley witnesses
-* `tests/test_bhcheck.py`
+- Verification/reproduction package (not a first-discovery claim for order 94).
+- Order 118 is not covered.
 
-MIT licensed.
+## Related repos
+
+Other public `qforge-lab-*` packages in this org:
+
+- [qforge-lab-ai22-lean-affine-fonollosa](https://github.com/cloudseedingtechnologies-ux/qforge-lab-ai22-lean-affine-fonollosa) — Lean formalizations of an affine short discrete-log collision lemma and a Fonollosa upper-bound statement
+- [qforge-lab-bb-circuits](https://github.com/cloudseedingtechnologies-ux/qforge-lab-bb-circuits) — Circuit-level checks for bivariate-bicycle qLDPC codes (schedules, Stim, DRAT)
+- [qforge-lab-bb-codes](https://github.com/cloudseedingtechnologies-ux/qforge-lab-bb-codes) — Independent distance lower/upper checks for BB-144 and BB-192
+- [qforge-lab-bb-w7-asymmetric-c34prep](https://github.com/cloudseedingtechnologies-ux/qforge-lab-bb-w7-asymmetric-c34prep) — Asymmetric weight-7 bivariate-bicycle constructions and prep artifacts
+- [qforge-lab-carbon-lean-c34prep](https://github.com/cloudseedingtechnologies-ux/qforge-lab-carbon-lean-c34prep) — Carbon/Cobalt Lean 4.36 dual-kernel proof suite (#1-#38)
+- [qforge-lab-fonollosa-n10-641-755](https://github.com/cloudseedingtechnologies-ux/qforge-lab-fonollosa-n10-641-755) — Fonollosa N_min(10) band receipts for moduli 641-755
+- [qforge-lab-fonollosa-n10-closure-1016](https://github.com/cloudseedingtechnologies-ux/qforge-lab-fonollosa-n10-closure-1016) — Conditional exact settlement N_min(10)=1016 with 569-1015 chain
+- [qforge-lab-lean-fonollosa-bb](https://github.com/cloudseedingtechnologies-ux/qforge-lab-lean-fonollosa-bb) — Lean + ledger tooling around Fonollosa / BB finite results
+- [qforge-lab-lean-qpe](https://github.com/cloudseedingtechnologies-ux/qforge-lab-lean-qpe) — Lean formalizations of QPE coset law and Shor end-to-end lemmas
+- [qforge-lab-nonabelian-2bga-w8-sl2f8-z127](https://github.com/cloudseedingtechnologies-ux/qforge-lab-nonabelian-2bga-w8-sl2f8-z127) — Non-abelian 2BGA / SL(2,F8) distance frontier (exact and upper bounds)
+- [qforge-lab-nonabelian-frobenius-bb-w7](https://github.com/cloudseedingtechnologies-ux/qforge-lab-nonabelian-frobenius-bb-w7) — Non-abelian Frobenius BB codes with exact zero-DRAT distances
+- [qforge-lab-shor-credit-study](https://github.com/cloudseedingtechnologies-ux/qforge-lab-shor-credit-study) — Finite classical Shor post-processing credit study with null baselines
+- [qforge-lab-starlight-30q-frobenius-v164](https://github.com/cloudseedingtechnologies-ux/qforge-lab-starlight-30q-frobenius-v164) — <=30-qubit classical Frobenius statevector kernels + V164 exact-integer LLL
+- [qforge-lab-starlight-lightning](https://github.com/cloudseedingtechnologies-ux/qforge-lab-starlight-lightning) — Starlight/Lightning quantum-language and simulation stack artifacts
+- [qforge-lab-symons192-exact-d16-closure](https://github.com/cloudseedingtechnologies-ux/qforge-lab-symons192-exact-d16-closure) — EXACT distance d=16 closure for Symons-192 [[192,20]]
+- [qforge-lab-symons192-w15-cover-c33](https://github.com/cloudseedingtechnologies-ux/qforge-lab-symons192-w15-cover-c33) — DRAT-certified d>=15 cover ledger for Symons-192 (pre-exact-d16)
+- [qforge-lab-zerospill-sm86-gpu-engines](https://github.com/cloudseedingtechnologies-ux/qforge-lab-zerospill-sm86-gpu-engines) — Zero-spill sm_86 GPU engines: live Fonollosa beachhead + pre-silicon stacks
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
